@@ -1,6 +1,6 @@
 # Windows x64 一行安装
 
-**v0.2.1 尚待发布。** 只有维护者正式发布该稳定标签、安装器和更新清单后，下方命令才能安装。请从已核实的官方源码取得整条命令，先阅读 [install.ps1](install.ps1)。命令本身是首次安装的信任起点，切勿使用他人转发的修改版，也不要跳过摘要校验。
+**v0.2.1 稳定版已发布。** 下方命令固定安装此版本。也可手动下载 [Windows x64 安装器](https://github.com/millylee/LiUp/releases/download/v0.2.1/liup-windows-x64-setup.exe)，核对下文的文件大小和 SHA256 后再运行。请从已核实的官方源码取得整条命令，先阅读 [install.ps1](install.ps1)。命令本身是首次安装的信任起点，切勿使用他人转发的修改版，也不要跳过摘要校验。
 
 在 Windows x64 上用普通用户打开 **PowerShell 7.4 或更新的 x64 版本**。安装前退出桌面、托盘、Web 和 CLI。需要可访问 GitHub、UCRT 和 Microsoft Visual C++ x64 运行库。无需管理员权限、Rust 或 Node 即可安装。
 

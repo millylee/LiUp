@@ -2,15 +2,15 @@
 
 LiUp（鲤跃）在本机检查和更新软件。项目和发行包名为 `liup`，终端命令为 `liup`。Windows 发行包自带 GPUI 桌面和 Web 面板，以及 WinGet、Scoop、Chocolatey、npm、脚本安装（`native`）和 GitHub Releases 六个渠道。桌面、Web 与命令行使用同一个检测核心，社区插件可按需添加。
 
-当前公开的是 0.2.1 候选源码。可按[构建说明](docs/build.md)在本机生成 Windows 包。以下安装说明适用于核实过来源的构建产物。
+**Windows x64 稳定版 v0.2.1** 已发布。下载[当前用户安装器](https://github.com/millylee/LiUp/releases/download/v0.2.1/liup-windows-x64-setup.exe)或[绿色版 ZIP](https://github.com/millylee/LiUp/releases/download/v0.2.1/liup-windows.zip)，并核对 [SHA256SUMS.txt](https://github.com/millylee/LiUp/releases/download/v0.2.1/SHA256SUMS.txt)。查看[版本说明](RELEASE.md)或按[构建说明](docs/build.md)从源码构建。
 
-**PowerShell 一行安装**请看源码仓库的 [INSTALL.md](INSTALL.md)。仅在 v0.2.1 稳定版和指定安装器正式发布后可用。命令先校验脚本，再由脚本检查发布信息和安装器摘要。请勿将未核验的下载内容直接传给 iex。
+使用 **PowerShell 7.4+ x64** 可按[一行安装说明](INSTALL.md)安装 v0.2.1。命令先校验脚本，再由脚本检查发布信息和安装器摘要。请勿将未核验的下载内容直接传给 iex。
 
 ## 第一次使用
 
-本候选包面向 Windows x64，验证环境为 Windows 11 x64 和 Node.js 24.16.0。支持基线为 Node.js 24.2.0 x64，建议使用 24 系列最新修订版，将 node.exe 所在目录加入 PATH 后重新打开终端。没有验证其他大版本的完整兼容性。没有提供 x86、ARM64 原生包。无需 Rust 或单独安装前端依赖。
+本版面向 Windows x64，验证环境为 Windows 11 x64 和 Node.js 24.16.0。支持基线为 Node.js 24.2.0 x64，建议使用 24 系列最新修订版，将 node.exe 所在目录加入 PATH 后重新打开终端。没有验证其他大版本的完整兼容性。没有提供 x86、ARM64 原生包。无需 Rust 或单独安装前端依赖。
 
-安装版请先阅读 [Windows 安装、自更新与卸载说明](docs/windows.md)，核实安装器来源和 SHA256。需要 UCRT、Microsoft Visual C++ x64 运行库。安装器仅写入当前用户目录，不修改 PATH，不创建快捷方式。保留安装器用于卸载。安装版可在后台设置中同时开启托盘常驻和定时检查，将自动检查 LiUp 稳定版。发现新版后可复制 PowerShell 命令，退出托盘后重新核对并输入版号确认。此候选已内置 Ed25519 更新公钥，正式查新依赖 GitHub 稳定版与有效签名清单。Windows 程序未做 Authenticode 签名。
+安装前请阅读[安装与卸载说明](INSTALL.md)，核实安装器来源和 SHA256。需要 UCRT、Microsoft Visual C++ x64 运行库。安装器仅写入当前用户目录，不修改 PATH，不创建快捷方式。保留安装器用于卸载。安装版可在后台设置中同时开启托盘常驻和定时检查，将自动检查 LiUp 稳定版。发现新版后可复制 PowerShell 命令，退出托盘后重新核对并输入版号确认。安装版内置 Ed25519 更新公钥，发现更高稳定版后会验证更新清单。Windows 程序未做 Authenticode 签名。
 
 使用绿色版时，在 PowerShell 中先用 `Get-FileHash .\liup-windows.zip -Algorithm SHA256` 对照随附的 SHA256SUMS.txt，再解压到新目录。进入解压目录执行以下只读检查。
 
@@ -139,7 +139,7 @@ liup ignore --provider alpha --id local/tool --version 2.0 --remove
 
 ## 从源码构建与调试
 
-构建宿主需要 Rust 工具链。Windows 桌面使用 GPUI 0.2.2，需 MSVC C++ 构建工具和 Windows SDK（含 fxc.exe，可用 GPUI_FXC_PATH 指定）。开发时使用 `cargo run --locked --release --features desktop --bin desktop` 并设置 `LIUP_PLUGIN_DIR` 为可信插件目录的绝对路径。Windows 上用 PowerShell 7 运行 `.\scripts\package-windows.ps1` 会在新建的临时目录下生成 `liup.exe`、官方插件和本地候选包 `liup-windows.zip`。脚本输出 ZIP 绝对路径，分发限制见[第三方说明](THIRD-PARTY.md)。在项目目录可以直接用源码插件调试。
+构建宿主需要 Rust 工具链。Windows 桌面使用 GPUI 0.2.2，需 MSVC C++ 构建工具和 Windows SDK（含 fxc.exe，可用 GPUI_FXC_PATH 指定）。开发时使用 `cargo run --locked --release --features desktop --bin desktop` 并设置 `LIUP_PLUGIN_DIR` 为可信插件目录的绝对路径。Windows 上用 PowerShell 7 运行 `.\scripts\package-windows.ps1` 会在新建的临时目录下生成 `liup.exe`、官方插件和本地构建包 `liup-windows.zip`。脚本输出 ZIP 绝对路径，分发限制见[第三方说明](THIRD-PARTY.md)。在项目目录可以直接用源码插件调试。
 
 ```sh
 cargo run --locked -- --plugin-dir ./plugins plugin list
