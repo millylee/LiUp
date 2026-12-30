@@ -17,7 +17,9 @@ Get-FileHash -LiteralPath "$work/build/release/liup-windows.zip" -Algorithm SHA2
 - 从第一条 cargo build --locked --release --features desktop --bins 开始，脚本指定独立的 build 作为 CARGO_TARGET_DIR，工作目录内另有 tmp、state 和 rules。CARGO_ENCODED_RUSTFLAGS 按路径长度映射用户目录、显式 Cargo 主目录、项目和工作目录至 /user、/cargo、/build/src 和 /build，并传递 -C link-arg=/Brepro。
 - 对 x64 MSVC 的 CFLAGS_x86_64_pc_windows_msvc 及连字符拼法设置 /DNDEBUG，关闭 C 标准 assert，避免 tree-sitter 引入 UTF-16 绝对路径。发布时仍检查四个 EXE 的 UTF-8 和 UTF-16LE 数据中有无上述目录。检查仅覆盖指定前缀，无法穷尽其他工具链路径。脚本在退出时恢复所设进程环境和当前目录，无需更改系统环境。
 - -Test 在同一配置下运行 cargo fmt --check、cargo test --locked --release --features desktop --bin desktop、cargo test --locked。打包时另外校验补充许可，纳入官方插件、图标、文档、原 LICENSE 和第三方材料。分发限制见[第三方说明](../THIRD-PARTY.md)。
-- 复验时将同一源码分别解压至两个新目录，各自运行上面的命令。核对 ZIP 路径集合和每个解压文件的 SHA256，另记 ZIP 整包哈希。归档会保留各文件的时间，内容相同的包也可能有不同的整包哈希。工具链变更也可能影响二进制。
+- 打包需要随 Rust 工具链安装的 rust-docs，其中的标准库声明及许可会附在 THIRD-PARTY.txt 末尾。归档统一使用 2000-01-01 的条目时间。使用相同工具链从两个干净目录构建，逐文件及整包核对 SHA256。其他工具链可能产生不同字节。
+
+首次安装信任链的两个文件仅随源码提供。先完成全部入包文件的构建和验收，再把最终安装器长度和 SHA256 固定在 install.ps1，最后在 INSTALL.md 的命令中固定脚本 UTF-8 字节的 SHA256。两者都不嵌入安装器。发布前从远端干净检出重新打包并核对两个固定值。任何差异都须停止发布并复核。脚本本身和安装器必须与用户取得命令时信任的版本完全一致。
 
 安装器由 scripts/make-setup.mjs 连接 Rust 启动程序、原样绿色 ZIP、8 字节小端 ZIP 长度和前面全部数据的 32 字节 SHA256。生成脚本回读并分区检查。官方文件集合须与 windows/files.txt 一致。安装、恢复和签名接口参见 [Windows 维护说明](windows.md)。
 

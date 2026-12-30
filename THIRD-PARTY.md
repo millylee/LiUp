@@ -12,6 +12,8 @@ Cargo.toml 和 Cargo.lock 声明依赖及锁定版本，仓库不含第三方 cr
 
 ## 生成方式
 
+Rust 标准库按实际工具链附带 COPYRIGHT-library.html 原文和 MIT、Apache 2.0 文本，见 THIRD-PARTY.txt 末尾。构建需要 MSVC、Windows SDK 与着色器编译器，包中不提供这些工具。图标、字标和截图沿用仓库素材，仓库不含独立的素材授权书，发布者仍须确认素材使用权。
+
 安装器内嵌原样 Windows ZIP，使用同一份许可材料。安装器还直接使用 anyhow、semver、sha2 和 zip 0.6.6，均附 crate 许可。Windows 导入表包含 VCRUNTIME140.dll 和 UCRT API，运行库由用户系统提供。包内没有 Microsoft 运行库 DLL 或其再发行安装器，未核验将其捆绑再分发的授权。
 
 Windows ZIP 中的 THIRD-PARTY.txt 由源码 scripts/notices.ps1 在打包时生成。按 Cargo.lock 和 Windows x64 MSVC 的 desktop 元数据列出 545 个第三方 crate，含构建、宏和测试依赖。索引含版本、许可表达式、crate 与仓库地址、Cargo 作者字段、正文来源和编号，原始文件 SHA256 相同的正文复用编号。作者字段可能为空，不能直接当作版权声明。完整链接范围仍需结合最终二进制复核。
@@ -25,7 +27,8 @@ Windows ZIP 中的 THIRD-PARTY.txt 由源码 scripts/notices.ps1 在打包时生
 1. 根据 crate 内 .cargo_vcs_info.json 的提交取对应上游文件，共 23 项。blade-graphics、blade-macros、blade-util，dtor 与 dtor-proc-macro，gpu-alloc、gpu-alloc-ash、gpu-alloc-types，lyon、lyon_algorithms、lyon_geom、lyon_path、lyon_tessellation，naga，profiling 与 profiling-procmacros，spirv，stacksafe 与 stacksafe-macro，svg_fmt，taffy，tree-sitter 和 tree-sitter-json。逐版本 URL 和原文见索引。保留上游署名及简短的 Apache 声明，附[完整 Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt)。svg_fmt 上游仅找到 MIT 正文，双许可声明以 crate 为准。
 2. rust-i18n-macro、rust-i18n-support 3.1.5 的记录提交 a6b110e5 未能取得 LICENSE。采用[同版本标签](https://github.com/longbridge/rust-i18n/tree/5624dcb1dd62c9b1a8eae5e9a10b957fd5932ff1)的 Longbridge MIT 文件，与 [rust-i18n 3.1.5 主包](https://docs.rs/crate/rust-i18n/3.1.5/source/LICENSE)中的原文逐字节一致。两个子包内的全部 9 个 Rust 源文件和两份 Cargo.toml.orig 均与该标签下对应源码及 Cargo.toml 一致。此比对仅覆盖已发布子包中的上述文件。
 3. hexf-parse 0.2.1 与 workspace-hack 0.1.0 按各自 Cargo.toml 的 CC0-1.0 声明附[标准文本](https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt)。后者为仅有占位库的依赖，未附提交标识。mac 0.1.1 的[对应标签](https://github.com/reem/rust-mac/tree/0.1.1)和 crate 无独立许可文件，清单与 README 声明 MIT/Apache-2.0，附两份标准文本。
-4. **convert_case 0.4.0、seahash 4.1.0 的 MIT 归属未核实。** convert_case 在 Windows 桌面依赖图中仅经 derive_more 编译期过程宏引入，seahash 由 GPUI 直接使用，需按可能随桌面程序分发处理。前者对应[提交](https://github.com/rutrum/convert-case/tree/300d9eef9e8c970e15f324afbc3df8b6a4ebbf71)无许可文件，未套用后续年份的署名。后者[清单](https://docs.rs/crate/seahash/4.1.0/source/Cargo.toml)有声明，所记 GitLab 提交 94b632ae 的 LICENSE 请求返回 403。两者均保留 Cargo 作者并附 [SPDX MIT 模板](https://raw.githubusercontent.com/spdx/license-list-data/v3.26.0/text/MIT.txt)，占位符未填。模板无法确认原始版权人和年份。须核实上游署名或确认相关代码没有随包分发。
+4. convert_case 0.4.0 的[记录提交](https://github.com/rutrum/convert-case/tree/300d9eef9e8c970e15f324afbc3df8b6a4ebbf71)没有许可文件，清单声明 MIT。Windows x64 的 cargo tree -i convert_case 只有 derive_more 0.99.20 这一条过程宏依赖。该宏在构建主机执行，未随包提供宏库或 convert_case 源码。保留清单作者和 [SPDX MIT 模板](https://raw.githubusercontent.com/spdx/license-list-data/v3.26.0/text/MIT.txt)，不套用其他版本的版权年份。若另行分发该库或其代码，须重新核对署名。
+5. seahash 4.1.0 的[清单](https://docs.rs/crate/seahash/4.1.0/source/Cargo.toml)声明 MIT。GPUI 0.2.2 的 Windows 剪贴板读写调用 ClipboardString::text_hash，按桌面程序实际包含处理。上游记录提交 94b632ae 的 LICENSE 未能取得。[Debian 同版本源码描述](https://deb.debian.org/debian/pool/main/r/rust-seahash/rust-seahash_4.1.0-1.dsc)中的原始归档 SHA256 与 Cargo.lock 一致。采用其 [debian/copyright](https://deb.debian.org/debian/pool/main/r/rust-seahash/rust-seahash_4.1.0-1.debian.tar.xz) 对上游文件的署名及 MIT 条款，省略联系地址和 Debian 打包文件条目。署名来源为 Debian，未经上游另行确认。
 
 ## 八个包的嵌套材料
 

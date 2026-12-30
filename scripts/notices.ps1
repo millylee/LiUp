@@ -46,6 +46,9 @@ $index = foreach ($p in ($packages | Sort-Object name, version)) {
     "$key | $($p.license) | https://crates.io/crates/$($p.name)/$($p.version) | $($p.repository) | authors: $authors | $basis | $($ids -join ', ')"
 }
 if ($supplements.Count) { throw "Stale notice records: $($supplements.Keys -join ', ')" }
+$sysroot = & rustc --print sysroot
+if ($LASTEXITCODE -or !$sysroot) { throw 'Cannot locate the Rust standard library notices' }
+$rustDocs = Join-Path $sysroot 'share/doc/rust'
 $lines = @(
     "LiUp | Rust dependencies for $target with desktop (including build and dev)"
     'License expressions and authors from Cargo metadata. Authors are not necessarily copyright holders.'
@@ -55,6 +58,13 @@ $lines = @(
         ''
         "===== #$($entry.Number) ====="
         $entry.Body
+    }
+    foreach ($relative in 'licenses/MIT.txt','licenses/Apache-2.0.txt','COPYRIGHT-library.html') {
+        $body = [IO.File]::ReadAllText((Join-Path $rustDocs $relative))
+        if (!$body.Trim()) { throw "Missing Rust notice: $relative" }
+        ''
+        "===== Rust standard library | $(rustc --version) | $relative ====="
+        $body
     }
 )
 $lines | Set-Content -LiteralPath $Destination -Encoding utf8

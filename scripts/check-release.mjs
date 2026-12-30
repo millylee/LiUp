@@ -14,10 +14,21 @@ const rules = [
 const markers = [process.cwd(), process.env.USERPROFILE, process.env.CARGO_HOME,
   process.env.COMPUTERNAME, process.env.USERNAME, ...(process.env.LIUP_PRIVATE_MARKERS || '').split('|')]
   .filter(v => v && v.length >= 4).map(v => v.replaceAll('\\','/').toLowerCase());
+const repo = readFileSync(new URL('../windows/repository.txt',import.meta.url),'utf8');
+if (createHash('sha256').update(repo).digest('hex') !== '2bf80f732127086cecb05fbf27e819e9e986d63da7ff00aed41517dcb0087409')
+  throw Error('Unexpected public repository');
+const publicURLs = [
+  'https://raw.githubusercontent.com/' + repo + '/v0.2.1/install.ps1',
+  'https://api.github.com/repos/' + repo + '/releases/tags/v0.2.1',
+  'https://github.com/' + repo + '/releases/download/v0.2.1/',
+];
 
 export function inspect(bytes) {
   for (const text of [bytes.toString(), new TextDecoder('utf-16le').decode(bytes), new TextDecoder('utf-16le').decode(bytes.subarray(1))]) {
-    const normalized = text.replaceAll('\\','/').toLowerCase();
+    // Mask only the pinned owner in these exact public URLs. Continue scanning
+    // the entire surrounding file, including URL suffixes and local paths.
+    const normalized = publicURLs.reduce((s,url) => s.replaceAll(url,url.replace(repo,'<repo>')),text)
+      .replaceAll('\\','/').toLowerCase();
     if (markers.some(m => normalized.includes(m))) {
       // Only the complete original LICENSE and the exact pinned public GitHub
       // owner/repository identifier may match the author's user name.

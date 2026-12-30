@@ -4,11 +4,13 @@ LiUp（鲤跃）在本机检查和更新软件。项目和发行包名为 `liup`
 
 当前公开的是 0.2.1 候选源码。可按[构建说明](docs/build.md)在本机生成 Windows 包。以下安装说明适用于核实过来源的构建产物。
 
+**PowerShell 一行安装**请看源码仓库的 [INSTALL.md](INSTALL.md)。仅在 v0.2.1 稳定版和指定安装器正式发布后可用。命令先校验脚本，再由脚本检查发布信息和安装器摘要。请勿将未核验的下载内容直接传给 iex。
+
 ## 第一次使用
 
 本候选包面向 Windows x64，验证环境为 Windows 11 x64 和 Node.js 24.16.0。支持基线为 Node.js 24.2.0 x64，建议使用 24 系列最新修订版，将 node.exe 所在目录加入 PATH 后重新打开终端。没有验证其他大版本的完整兼容性。没有提供 x86、ARM64 原生包。无需 Rust 或单独安装前端依赖。
 
-安装版请先阅读 [Windows 安装、自更新与卸载说明](docs/windows.md)，核实安装器来源和 SHA256。需要 UCRT、Microsoft Visual C++ x64 运行库。安装器仅写入当前用户目录，不修改 PATH，不创建快捷方式。保留安装器用于卸载。安装版可在后台设置中同时开启托盘常驻和定时检查，有正式公钥时将自动检查 LiUp 稳定版。发现新版后可复制 PowerShell 命令，退出托盘后重新核对并输入版号确认。此候选未签名，liup self-update 缺少正式公钥时拒绝联网。
+安装版请先阅读 [Windows 安装、自更新与卸载说明](docs/windows.md)，核实安装器来源和 SHA256。需要 UCRT、Microsoft Visual C++ x64 运行库。安装器仅写入当前用户目录，不修改 PATH，不创建快捷方式。保留安装器用于卸载。安装版可在后台设置中同时开启托盘常驻和定时检查，将自动检查 LiUp 稳定版。发现新版后可复制 PowerShell 命令，退出托盘后重新核对并输入版号确认。此候选已内置 Ed25519 更新公钥，正式查新依赖 GitHub 稳定版与有效签名清单。Windows 程序未做 Authenticode 签名。
 
 使用绿色版时，在 PowerShell 中先用 `Get-FileHash .\liup-windows.zip -Algorithm SHA256` 对照随附的 SHA256SUMS.txt，再解压到新目录。进入解压目录执行以下只读检查。
 

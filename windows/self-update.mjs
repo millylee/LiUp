@@ -1,5 +1,5 @@
-// Stable release metadata is signed offline. This source intentionally ships
-// without a key. There is no environment, plugin or command-line override.
+// Stable release metadata is signed offline. There is no environment,
+// plugin or command-line override for the DER SPKI trust anchor.
 import { createHash, createPublicKey, verify } from 'node:crypto';
 import { get } from 'node:https';
 import { mkdtempSync, writeFileSync, readFileSync, unlinkSync, rmdirSync, realpathSync } from 'node:fs';
@@ -7,7 +7,7 @@ import { spawnSync, execFileSync } from 'node:child_process';
 import { createInterface } from 'node:readline/promises';
 import { resolve, join } from 'node:path';
 
-const PIN = null;
+const PIN = 'MCowBQYDK2VwAyEA2L7/zPptPBY057xiPWtRWKDOBz81wNQZvKwlrOFR0uA=';
 const repo = readFileSync(new URL('./repository.txt', import.meta.url), 'utf8');
 if (createHash('sha256').update(repo).digest('hex') !== '2bf80f732127086cecb05fbf27e819e9e986d63da7ff00aed41517dcb0087409') {
   throw Error('发行仓库标识不匹配');

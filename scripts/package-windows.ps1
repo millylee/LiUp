@@ -157,7 +157,14 @@ try {
         $zip = [IO.Compression.ZipFile]::Open($temporary, 'Create')
         try {
             foreach ($file in $files.GetEnumerator()) {
-                $null = [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file.Value, $file.Key)
+                # A checkout's mtimes must not change the pinned setup digest.
+                $entry = $zip.CreateEntry($file.Key)
+                $entry.LastWriteTime = [DateTimeOffset]::UnixEpoch.AddYears(30)
+                $stream = $entry.Open()
+                try {
+                    $inputFile = [IO.File]::OpenRead($file.Value)
+                    try { $inputFile.CopyTo($stream) } finally { $inputFile.Dispose() }
+                } finally { $stream.Dispose() }
             }
         } finally { $zip.Dispose() }
         & node (Join-Path $PSScriptRoot 'check-release.mjs') $temporary

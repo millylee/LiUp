@@ -400,12 +400,12 @@
     ]
   },
   "seahash 4.1.0": {
-    "basis": "standard MIT template only, attribution unresolved, see THIRD-PARTY.md",
+    "basis": "MIT attribution from Debian rust-seahash 4.1.0-1 debian/copyright, same orig archive as Cargo.lock",
     "texts": [
       {
-        "file": "MIT-template.txt",
-        "sha256": "6d7c9e9d7d12c8d3753bdb24417b84819ba4d6c2f025c37948113d86dc81eef9",
-        "source": "https://raw.githubusercontent.com/spdx/license-list-data/v3.26.0/text/MIT.txt"
+        "file": "seahash-Debian-MIT.txt",
+        "sha256": "976a4465d6fe986708544256be42f15813c7263c8be86752072a348730531a07",
+        "source": "https://deb.debian.org/debian/pool/main/r/rust-seahash/rust-seahash_4.1.0-1.debian.tar.xz"
       }
     ]
   },
