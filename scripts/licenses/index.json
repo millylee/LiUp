@@ -1,0 +1,522 @@
+{
+  "blade-graphics 0.7.1": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "blade-LICENSE.txt",
+        "sha256": "8e9e23a134d00ae1760811ca60482b2e98b2db9154ffda66e58791796aa24ca1",
+        "source": "https://raw.githubusercontent.com/kvark/blade/88b6c64cd7a32dd933acc4e5266808a07143ce84/LICENSE"
+      }
+    ]
+  },
+  "blade-macros 0.3.0": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "blade-LICENSE.txt",
+        "sha256": "8e9e23a134d00ae1760811ca60482b2e98b2db9154ffda66e58791796aa24ca1",
+        "source": "https://raw.githubusercontent.com/kvark/blade/875b9c87e15e83ed48414c094f9a2b3fb189925d/LICENSE"
+      }
+    ]
+  },
+  "blade-util 0.3.0": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "blade-LICENSE.txt",
+        "sha256": "8e9e23a134d00ae1760811ca60482b2e98b2db9154ffda66e58791796aa24ca1",
+        "source": "https://raw.githubusercontent.com/kvark/blade/23e378613440513e1045f4e0f7c5979e67645d3b/LICENSE"
+      }
+    ]
+  },
+  "convert_case 0.4.0": {
+    "basis": "standard MIT template only, attribution unresolved, see THIRD-PARTY.md",
+    "texts": [
+      {
+        "file": "MIT-template.txt",
+        "sha256": "6d7c9e9d7d12c8d3753bdb24417b84819ba4d6c2f025c37948113d86dc81eef9",
+        "source": "https://raw.githubusercontent.com/spdx/license-list-data/v3.26.0/text/MIT.txt"
+      }
+    ]
+  },
+  "dtor 0.0.6": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "dtor-LICENSE-MIT.txt",
+        "sha256": "bccaa8b6c09f94e81f06696e179dbe058464bbdfbc823b6d49cada1d71e84ac3",
+        "source": "https://raw.githubusercontent.com/mmastrac/rust-ctor/e8c8b4a82de72311a5257db0502ced728081e745/LICENSE-MIT"
+      },
+      {
+        "file": "dtor-LICENSE-APACHE.txt",
+        "sha256": "a8ad31b1c3f40dca5a84119351b8fa8ddc868edd77fad8a8ebf6d8f2d16fa4ae",
+        "source": "https://raw.githubusercontent.com/mmastrac/rust-ctor/e8c8b4a82de72311a5257db0502ced728081e745/LICENSE-APACHE"
+      }
+    ]
+  },
+  "dtor-proc-macro 0.0.5": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "dtor-LICENSE-MIT.txt",
+        "sha256": "bccaa8b6c09f94e81f06696e179dbe058464bbdfbc823b6d49cada1d71e84ac3",
+        "source": "https://raw.githubusercontent.com/mmastrac/rust-ctor/b05136ac964049a1ee29de763d0b119c42258567/LICENSE-MIT"
+      },
+      {
+        "file": "dtor-LICENSE-APACHE.txt",
+        "sha256": "a8ad31b1c3f40dca5a84119351b8fa8ddc868edd77fad8a8ebf6d8f2d16fa4ae",
+        "source": "https://raw.githubusercontent.com/mmastrac/rust-ctor/b05136ac964049a1ee29de763d0b119c42258567/LICENSE-APACHE"
+      }
+    ]
+  },
+  "fontdb 0.23.0": {
+    "nested": [
+      {
+        "path": "tests/fonts/LICENSE.txt",
+        "sha256": "b84fdd2c3da5db56385cdbb639795e90aa3e035c53bc3591135f18df3331451f",
+        "scope": "test fonts"
+      }
+    ]
+  },
+  "gpu-alloc 0.6.2": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "gpu-alloc-COPYING.txt",
+        "sha256": "12121dfa588677007848ab922a45a1e3248868f6ff063598fceb3141d7897314",
+        "source": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/61020bdcb4eb04fca6bbf748aeb9570e859236e0/COPYING"
+      },
+      {
+        "file": "gpu-alloc-MIT.txt",
+        "sha256": "f774bf68151714985324d90adbd59e8f271b7ba518608d871b6ba16464692879",
+        "source": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/61020bdcb4eb04fca6bbf748aeb9570e859236e0/license/MIT"
+      },
+      {
+        "file": "gpu-alloc-APACHE.txt",
+        "sha256": "58317934bf818c379e4215fad7e8dfb6812edff32c9557b8b039343f69711e08",
+        "source": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/61020bdcb4eb04fca6bbf748aeb9570e859236e0/license/APACHE"
+      },
+      {
+        "file": "Apache-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ]
+  },
+  "gpu-alloc-ash 0.7.1": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "gpu-alloc-COPYING.txt",
+        "sha256": "12121dfa588677007848ab922a45a1e3248868f6ff063598fceb3141d7897314",
+        "source": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/7ddd1fe576fcfc503347eb97e476a47581479f22/COPYING"
+      },
+      {
+        "file": "gpu-alloc-MIT.txt",
+        "sha256": "f774bf68151714985324d90adbd59e8f271b7ba518608d871b6ba16464692879",
+        "source": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/7ddd1fe576fcfc503347eb97e476a47581479f22/license/MIT"
+      },
+      {
+        "file": "gpu-alloc-APACHE.txt",
+        "sha256": "58317934bf818c379e4215fad7e8dfb6812edff32c9557b8b039343f69711e08",
+        "source": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/7ddd1fe576fcfc503347eb97e476a47581479f22/license/APACHE"
+      },
+      {
+        "file": "Apache-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ]
+  },
+  "gpu-alloc-types 0.3.1": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "gpu-alloc-COPYING.txt",
+        "sha256": "12121dfa588677007848ab922a45a1e3248868f6ff063598fceb3141d7897314",
+        "source": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/7ddd1fe576fcfc503347eb97e476a47581479f22/COPYING"
+      },
+      {
+        "file": "gpu-alloc-MIT.txt",
+        "sha256": "f774bf68151714985324d90adbd59e8f271b7ba518608d871b6ba16464692879",
+        "source": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/7ddd1fe576fcfc503347eb97e476a47581479f22/license/MIT"
+      },
+      {
+        "file": "gpu-alloc-APACHE.txt",
+        "sha256": "58317934bf818c379e4215fad7e8dfb6812edff32c9557b8b039343f69711e08",
+        "source": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/7ddd1fe576fcfc503347eb97e476a47581479f22/license/APACHE"
+      },
+      {
+        "file": "Apache-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ]
+  },
+  "hexf-parse 0.2.1": {
+    "basis": "standard CC0 text per Cargo.toml",
+    "texts": [
+      {
+        "file": "CC0-1.0.txt",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "source": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt"
+      }
+    ]
+  },
+  "lyon 1.0.19": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "lyon-LICENSE-MIT.txt",
+        "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e",
+        "source": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-MIT"
+      },
+      {
+        "file": "lyon-LICENSE-APACHE.txt",
+        "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06",
+        "source": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-APACHE"
+      },
+      {
+        "file": "Apache-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ]
+  },
+  "lyon_algorithms 1.0.22": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "lyon-LICENSE-MIT.txt",
+        "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e",
+        "source": "https://raw.githubusercontent.com/nical/lyon/db98d26a1a90076a7a894262dcb51117eef643c8/LICENSE-MIT"
+      },
+      {
+        "file": "lyon-LICENSE-APACHE.txt",
+        "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06",
+        "source": "https://raw.githubusercontent.com/nical/lyon/db98d26a1a90076a7a894262dcb51117eef643c8/LICENSE-APACHE"
+      },
+      {
+        "file": "Apache-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ]
+  },
+  "lyon_geom 1.0.20": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "lyon-LICENSE-MIT.txt",
+        "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e",
+        "source": "https://raw.githubusercontent.com/nical/lyon/db98d26a1a90076a7a894262dcb51117eef643c8/LICENSE-MIT"
+      },
+      {
+        "file": "lyon-LICENSE-APACHE.txt",
+        "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06",
+        "source": "https://raw.githubusercontent.com/nical/lyon/db98d26a1a90076a7a894262dcb51117eef643c8/LICENSE-APACHE"
+      },
+      {
+        "file": "Apache-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ]
+  },
+  "lyon_path 1.0.19": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "lyon-LICENSE-MIT.txt",
+        "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e",
+        "source": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-MIT"
+      },
+      {
+        "file": "lyon-LICENSE-APACHE.txt",
+        "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06",
+        "source": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-APACHE"
+      },
+      {
+        "file": "Apache-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ]
+  },
+  "lyon_tessellation 1.0.23": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "lyon-LICENSE-MIT.txt",
+        "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e",
+        "source": "https://raw.githubusercontent.com/nical/lyon/db98d26a1a90076a7a894262dcb51117eef643c8/LICENSE-MIT"
+      },
+      {
+        "file": "lyon-LICENSE-APACHE.txt",
+        "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06",
+        "source": "https://raw.githubusercontent.com/nical/lyon/db98d26a1a90076a7a894262dcb51117eef643c8/LICENSE-APACHE"
+      },
+      {
+        "file": "Apache-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ]
+  },
+  "mac 0.1.1": {
+    "basis": "standard texts per Cargo.toml and README, no upstream license file",
+    "texts": [
+      {
+        "file": "Apache-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      },
+      {
+        "file": "MIT-template.txt",
+        "sha256": "6d7c9e9d7d12c8d3753bdb24417b84819ba4d6c2f025c37948113d86dc81eef9",
+        "source": "https://raw.githubusercontent.com/spdx/license-list-data/v3.26.0/text/MIT.txt"
+      }
+    ]
+  },
+  "markup5ever_rcdom 0.3.0": {
+    "nested": [
+      {
+        "path": "html5lib-tests/LICENSE",
+        "sha256": "ff512aac9ef231d504be5afaf4429005024e4b2aaf257be39524f37b8402aaf2",
+        "scope": "test suites and helper"
+      },
+      {
+        "path": "xml5lib-tests/LICENSE",
+        "sha256": "6b46f42002544043dfa132ae2dfd7165e74a6587ec078a07c52c04c41b3b2a0f",
+        "scope": "test suites and helper"
+      },
+      {
+        "path": "html5lib-tests/lint_lib/_vendor/funcparserlib/LICENSE",
+        "sha256": "2b38372de6b025165cae5a526cb83aa99fba2d851e0f01e69b8ce43add9e6139",
+        "scope": "test suites and helper"
+      }
+    ]
+  },
+  "naga 25.0.1": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "naga-LICENSE.MIT.txt",
+        "sha256": "c7fea58d1cfe49634cd92e54fc10a9d871f4b275321a4cd8c09e449122caaeb4",
+        "source": "https://raw.githubusercontent.com/gfx-rs/wgpu/060a779fc5f56560215ea84bda70278cbbd31e72/LICENSE.MIT"
+      },
+      {
+        "file": "naga-LICENSE.APACHE.txt",
+        "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+        "source": "https://raw.githubusercontent.com/gfx-rs/wgpu/060a779fc5f56560215ea84bda70278cbbd31e72/LICENSE.APACHE"
+      }
+    ]
+  },
+  "profiling 1.0.18": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "profiling-LICENSE-MIT.txt",
+        "sha256": "c8167fdeeed46d3f244d3f85c5bf998ce889343691c32be2c61a8bc4b5c08333",
+        "source": "https://raw.githubusercontent.com/aclysma/profiling/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-MIT"
+      },
+      {
+        "file": "profiling-LICENSE-APACHE.txt",
+        "sha256": "10d30a673cd5e9349bdc02aeb48f14b3386d27d0da32df8f0a555d4aa16aa551",
+        "source": "https://raw.githubusercontent.com/aclysma/profiling/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-APACHE"
+      }
+    ]
+  },
+  "profiling-procmacros 1.0.18": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "profiling-LICENSE-MIT.txt",
+        "sha256": "c8167fdeeed46d3f244d3f85c5bf998ce889343691c32be2c61a8bc4b5c08333",
+        "source": "https://raw.githubusercontent.com/aclysma/profiling/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-MIT"
+      },
+      {
+        "file": "profiling-LICENSE-APACHE.txt",
+        "sha256": "10d30a673cd5e9349bdc02aeb48f14b3386d27d0da32df8f0a555d4aa16aa551",
+        "source": "https://raw.githubusercontent.com/aclysma/profiling/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-APACHE"
+      }
+    ]
+  },
+  "regex-syntax 0.8.12": {
+    "nested": [
+      {
+        "path": "src/unicode_tables/LICENSE-UNICODE",
+        "sha256": "74db5baf44a41b1000312c673544b3374e4198af5605c7f9080a402cec42cfa3",
+        "scope": "library subcomponent"
+      }
+    ]
+  },
+  "ring 0.17.14": {
+    "nested": [
+      {
+        "path": "third_party/fiat/LICENSE",
+        "sha256": "9eacbcb81be660840c714a560a9d65ba07913db98dd4baf969f78dd499fdd60f",
+        "scope": "library subcomponent"
+      },
+      {
+        "path": "src/polyfill/once_cell/LICENSE-APACHE",
+        "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+        "scope": "library subcomponent"
+      },
+      {
+        "path": "src/polyfill/once_cell/LICENSE-MIT",
+        "sha256": "6ee2ed6c77710de911761acd5fc1ad1da00f476beb1a7ef27e78c2d1858deafc",
+        "scope": "library subcomponent"
+      }
+    ]
+  },
+  "rust-i18n-macro 3.1.5": {
+    "basis": "rust-i18n v3.1.5 tag, matching all packaged Rust sources and original manifests, distinct crate VCS revision",
+    "texts": [
+      {
+        "file": "rust-i18n-LICENSE.txt",
+        "sha256": "d6fde6c28ecbccfc7f6d97c0badbb14bbea2cc8f5e81a8c1537204bdfed9a6d5",
+        "source": "https://raw.githubusercontent.com/longbridge/rust-i18n/5624dcb1dd62c9b1a8eae5e9a10b957fd5932ff1/LICENSE"
+      }
+    ]
+  },
+  "rust-i18n-support 3.1.5": {
+    "basis": "rust-i18n v3.1.5 tag, matching all packaged Rust sources and original manifests, distinct crate VCS revision",
+    "texts": [
+      {
+        "file": "rust-i18n-LICENSE.txt",
+        "sha256": "d6fde6c28ecbccfc7f6d97c0badbb14bbea2cc8f5e81a8c1537204bdfed9a6d5",
+        "source": "https://raw.githubusercontent.com/longbridge/rust-i18n/5624dcb1dd62c9b1a8eae5e9a10b957fd5932ff1/LICENSE"
+      }
+    ]
+  },
+  "rustybuzz 0.20.1": {
+    "nested": [
+      {
+        "path": "scripts/ms-use/COPYING",
+        "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+        "scope": "generator and derived data"
+      }
+    ]
+  },
+  "seahash 4.1.0": {
+    "basis": "standard MIT template only, attribution unresolved, see THIRD-PARTY.md",
+    "texts": [
+      {
+        "file": "MIT-template.txt",
+        "sha256": "6d7c9e9d7d12c8d3753bdb24417b84819ba4d6c2f025c37948113d86dc81eef9",
+        "source": "https://raw.githubusercontent.com/spdx/license-list-data/v3.26.0/text/MIT.txt"
+      }
+    ]
+  },
+  "spirv 0.3.0+sdk-1.3.268.0": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "spirv-LICENSE.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "https://raw.githubusercontent.com/gfx-rs/rspirv/e91a5debc10c395b36db7721dfff6326d697a1e2/LICENSE"
+      }
+    ]
+  },
+  "stacksafe 0.1.4": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "stacksafe-LICENSE.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "source": "https://raw.githubusercontent.com/fast/stacksafe/a5c029b7d3a5fe6771ecd79266b6e21313cfa174/LICENSE"
+      }
+    ]
+  },
+  "stacksafe-macro 0.1.4": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "stacksafe-LICENSE.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "source": "https://raw.githubusercontent.com/fast/stacksafe/a5c029b7d3a5fe6771ecd79266b6e21313cfa174/LICENSE"
+      }
+    ]
+  },
+  "svg_fmt 0.4.5": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "svg_fmt-LICENSE.txt",
+        "sha256": "7e98bed7f100747aaae7d82ab94fbe6b76fd6b84b09a3aaa413bff8196d0fbb1",
+        "source": "https://raw.githubusercontent.com/nical/rust_debug/93f414cd572b5c2781df93dbdc068ed13443d05a/LICENSE"
+      },
+      {
+        "file": "Apache-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      }
+    ]
+  },
+  "taffy 0.9.0": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "taffy-LICENSE.md.txt",
+        "sha256": "a7083ef3dd41a65eeb2162c2c091b0082e2724fb4c6ed029b363c7840d244ecd",
+        "source": "https://raw.githubusercontent.com/DioxusLabs/taffy/599b1b7d7410d97e13bafc4c01fbe6d7a9cf060a/LICENSE.md"
+      }
+    ]
+  },
+  "tiff 0.11.3": {
+    "nested": [
+      {
+        "path": "tests/COPYRIGHT",
+        "sha256": "c6d1d56bb6e2fe4f0aed4aa8553261dd65247db6db50c87c9e9f3fbe095e2202",
+        "scope": "test images"
+      }
+    ]
+  },
+  "tracing-core 0.1.37": {
+    "nested": [
+      {
+        "path": "src/spin/LICENSE",
+        "sha256": "58545fed1565e42d687aecec6897d35c6d37ccb71479a137c0deb2203e125c79",
+        "scope": "library subcomponent"
+      }
+    ]
+  },
+  "tree-sitter 0.25.10": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "tree-sitter-LICENSE.txt",
+        "sha256": "5f9cf9fb6acb1972b35ae29119ce563bb60ec097656bc4b69b9bac2d04c7a147",
+        "source": "https://raw.githubusercontent.com/tree-sitter/tree-sitter/da6fe9beb4f7f67beb75914ca8e0d48ae48d6406/LICENSE"
+      }
+    ],
+    "nested": [
+      {
+        "path": "src/unicode/LICENSE",
+        "sha256": "6a18c5fac70d7860b57f5b72b4e2c9a1ba6b3d2741eef7ff9767c5379364f10d",
+        "scope": "library subcomponent"
+      }
+    ]
+  },
+  "tree-sitter-json 0.24.8": {
+    "basis": "crate VCS revision",
+    "texts": [
+      {
+        "file": "tree-sitter-json-LICENSE.txt",
+        "sha256": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1",
+        "source": "https://raw.githubusercontent.com/tree-sitter/tree-sitter-json/ee35a6ebefcef0c5c416c0d1ccec7370cfca5a24/LICENSE"
+      }
+    ]
+  },
+  "workspace-hack 0.1.0": {
+    "basis": "standard CC0 text per Cargo.toml",
+    "texts": [
+      {
+        "file": "CC0-1.0.txt",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "source": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "scoop",
+  "kind": "provider",
+  "protocol": 1,
+  "api": "node-provider-v2",
+  "runtime": "node",
+  "entry": "plugin.mjs"
+}

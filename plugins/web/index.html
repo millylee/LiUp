@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FDFAF5">
+  <link rel="icon" href="/app-icon.svg">
+  <title>软件更新 · LiUp（鲤跃）</title>
+  <link rel="stylesheet" href="/palette.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-scan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3m-8 0H5a1 1 0 0 1-1-1v-3M3 12h18"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.1 4.1"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="brand" href="#overview" aria-label="LiUp（鲤跃） 首页"><img src="/liup-light.svg" alt="LiUp 鲤跃" width="105" height="37"></a>
+      <div class="batch-tools">
+        <button id="preview" disabled>预览批次 · 0</button>
+        <button id="history">更新历史</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="frame" id="overview">
+    <div class="page-heading">
+      <div>
+        <h1>软件更新</h1>
+        <div class="metrics" aria-label="扫描概览">
+          <span><strong id="install-count">—</strong> <span id="install-label">安装实例</span></span>
+          <span><strong id="update-count">—</strong> <span id="update-label">可用更新</span></span>
+          <span><strong id="channel-count">—</strong> <span id="channel-label">可用渠道</span></span>
+        </div>
+      </div>
+      <span id="timestamp">正在连接本机服务</span>
+      <button class="scan-button" id="scan" type="button" disabled><svg><use href="#i-scan"/></svg><span>扫描更新</span></button>
+    </div>
+    <dialog id="review" aria-labelledby="review-title">
+      <h2 id="review-title"></h2>
+      <div id="review-list"></div>
+      <div class="batch-tools">
+        <button id="cancel">返回</button>
+        <button id="clear">清空选择</button>
+        <button id="commit" class="scan-button">确认执行</button>
+      </div>
+    </dialog>
+    <div id="feedback" class="feedback" role="status" hidden></div>
+    <p id="scan-status" class="sr-only" role="status"></p>
+    <section id="jobs" class="job-panel panel" aria-labelledby="jobs-title" hidden>
+      <h2 id="jobs-title">更新任务</h2>
+      <ul id="job-list" aria-live="polite"></ul>
+    </section>
+    <div class="workspace">
+      <aside class="channel-panel panel" aria-labelledby="channels-title">
+        <div class="section-heading"><h2 id="channels-title">渠道</h2></div>
+        <div id="channel-list" class="channel-list"></div>
+        <div id="provider-note" class="provider-note" hidden></div>
+      </aside>
+
+      <section class="inventory panel" aria-labelledby="inventory-title">
+        <div class="inventory-header">
+          <h2 class="sr-only" id="inventory-title">软件清单</h2>
+          <label class="search-box"><svg><use href="#i-search"/></svg><input type="search" id="search" placeholder="搜索名称、版本或安装范围" aria-label="搜索名称、渠道、版本、范围或 ID"></label>
+          <span id="match-count" class="match-count"></span>
+          <div id="status-filters" class="status-filters" role="group" aria-label="按检查结果筛选"></div>
+        </div>
+        <div class="column-labels row-grid" aria-hidden="true"><span>软件 / 渠道</span><span>安装范围</span><span>本机</span><span>候选</span><span>状态与操作</span><span></span></div>
+        <div id="results"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

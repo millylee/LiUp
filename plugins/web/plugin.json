@@ -1,0 +1,7 @@
+{
+  "id": "web",
+  "protocol": 1,
+  "kind": "frontend",
+  "runtime": "node",
+  "entry": "server.mjs"
+}

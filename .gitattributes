@@ -1,0 +1,2 @@
+# Keep release inputs byte-identical across Git checkout settings.
+* -text whitespace=cr-at-eol

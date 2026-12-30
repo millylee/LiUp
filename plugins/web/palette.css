@@ -1,0 +1,19 @@
+:root {
+  --ink: #1B1B1D;
+  --sub: #68635E;
+  --line: #E8E3DC;
+  --wash: #FAF9F7;
+  --paper: #FDFAF5;
+  --accent: #ED1B12;
+  --selected: #FFEDE5;
+  --active: #A22A18;
+  --hover: #F5F2ED;
+  --control: #DAD4CC;
+  --pressed: #3C3937;
+  --success: #236241;
+  --positive: #E5F4EB;
+  --warn: #854910;
+  --caution: #FFF1D9;
+  --danger: #A32828;
+  --negative: #FCE9E7;
+}

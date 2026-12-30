@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "antigravity",
+  "name": "agy",
+  "platforms": {
+    "win32": {"installer": {"runner": "powershell", "url": "https://antigravity.google/cli/install.ps1"}},
+    "darwin": {"installer": {"runner": "bash", "url": "https://antigravity.google/cli/install.sh"}},
+    "linux": {"installer": {"runner": "bash", "url": "https://antigravity.google/cli/install.sh"}}
+  },
+  "release": {"url": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/{target}.json", "field": "version"}
+}

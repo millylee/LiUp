@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "codex",
+  "name": "codex",
+  "platforms": {
+    "win32": {"installer": {"runner": "powershell", "url": "https://chatgpt.com/codex/install.ps1"}},
+    "darwin": {"installer": {"runner": "sh", "url": "https://chatgpt.com/codex/install.sh"}},
+    "linux": {"installer": {"runner": "sh", "url": "https://chatgpt.com/codex/install.sh"}}
+  },
+  "release": {"url": "https://releases.openai.com/codex/channels/latest", "field": "tag_name", "prefix": "rust-v", "asset": "codex-package-{target}.tar.gz"}
+}

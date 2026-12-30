@@ -1,0 +1,10 @@
+/target/
+*.log
+*.pdb
+*.zip
+*.exe
+*.key
+*.pem
+*.pfx
+.env
+.env.*

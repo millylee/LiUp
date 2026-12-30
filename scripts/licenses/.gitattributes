@@ -1,0 +1,3 @@
+*.txt -text
+# Preserve the SHA-256-pinned SPDX template, including its trailing spaces.
+MIT-template.txt whitespace=-blank-at-eol

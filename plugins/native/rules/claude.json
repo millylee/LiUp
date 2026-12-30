@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "claude",
+  "name": "claude",
+  "platforms": {
+    "win32": {"installer": {"url": "https://claude.ai/install.ps1", "runner": "powershell"}},
+    "linux": {"installer": {"url": "https://claude.ai/install.sh", "runner": "bash"}},
+    "darwin": {"installer": {"url": "https://claude.ai/install.sh", "runner": "bash"}}
+  },
+  "release": {"url": "https://downloads.claude.ai/claude-code-releases/{channel}"}
+}

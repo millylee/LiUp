@@ -1,0 +1,59 @@
+[package]
+name = "liup"
+version = "0.2.1"
+license = "BSD-2-Clause"
+edition = "2024"
+default-run = "liup"
+
+[lib]
+name = "liup_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "liup"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", default-features = false, features = ["derive", "std", "help", "usage", "error-context"] }
+command-group = "5.0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+unicode-width = "0.2"
+
+[target.'cfg(unix)'.dependencies]
+nix = { version = "0.27.1", features = ["fs"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[features]
+desktop = ["dep:resvg", "dep:image", "dep:gpui", "dep:gpui-component", "dep:async-channel", "dep:raw-window-handle"]
+
+[[bin]]
+name = "desktop"
+path = "desktop/main.rs"
+required-features = ["desktop"]
+
+[[bin]]
+name = "liup-setup"
+path = "windows/setup.rs"
+
+[[bin]]
+name = "liup-launcher"
+path = "windows/launcher.rs"
+
+[target.'cfg(windows)'.dependencies]
+anyhow = "1"
+sha2 = "0.10"
+zip = { version = "0.6.6", default-features = false, features = ["deflate"] }
+semver = "1"
+image = { version = "0.25", default-features = false, optional = true }
+resvg = { version = "0.45", default-features = false, optional = true }
+gpui = { version = "=0.2.2", optional = true, default-features = false }
+gpui-component = { version = "=0.5.1", optional = true }
+async-channel = { version = "2", optional = true }
+raw-window-handle = { version = "0.6", optional = true }
+windows-sys = { version = "0.61", features = ["Win32_System_Threading", "Win32_System_SystemInformation", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(windows)'.build-dependencies]
+tauri-winres = "0.3"

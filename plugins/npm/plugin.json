@@ -1,0 +1,8 @@
+{
+  "id": "npm",
+  "protocol": 1,
+  "kind": "provider",
+  "runtime": "node",
+  "api": "node-provider-v2",
+  "entry": "plugin.mjs"
+}
