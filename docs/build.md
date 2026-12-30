@@ -21,6 +21,8 @@ Get-FileHash -LiteralPath "$work/build/release/liup-windows.zip" -Algorithm SHA2
 
 首次安装信任链的两个文件仅随源码提供。先完成全部入包文件的构建和验收，再把最终安装器长度和 SHA256 固定在 install.ps1，最后在 INSTALL.md 的命令中固定脚本 UTF-8 字节的 SHA256。两者都不嵌入安装器。发布前从远端干净检出重新打包并核对两个固定值。任何差异都须停止发布并复核。脚本本身和安装器必须与用户取得命令时信任的版本完全一致。
 
+[GitHub Actions 发布流程](release-actions.md)说明如何演练打包、更新固定摘要和离线签署清单。
+
 安装器由 scripts/make-setup.mjs 连接 Rust 启动程序、原样绿色 ZIP、8 字节小端 ZIP 长度和前面全部数据的 32 字节 SHA256。生成脚本回读并分区检查。官方文件集合须与 windows/files.txt 一致。安装、恢复和签名接口参见 [Windows 维护说明](windows.md)。
 
 ## 分发检查

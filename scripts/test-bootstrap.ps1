@@ -1,17 +1,36 @@
 #Requires -Version 7.4
 # Use only in a new pwsh process, with a trusted local release build.
-param([Parameter(Mandatory)][string]$Setup)
+param(
+    [Parameter(Mandatory)][string]$Setup,
+    [string]$CandidateVersion
+)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $scriptText = [IO.File]::ReadAllText("$root/install.ps1")
 $command = (Get-Content -LiteralPath "$root/INSTALL.md" | Where-Object { $_.StartsWith('& { $s = irm ') })
 $repo = [IO.File]::ReadAllText("$root/windows/repository.txt")
-$raw = "https://raw.githubusercontent.com/$repo/v0.2.1/install.ps1"
-if (!$command.Contains($raw)) { throw 'Missing pinned command' }
-$invoke = [scriptblock]::Create($command)
 $setupPath = (Resolve-Path -LiteralPath $Setup).Path
 $actual = (Get-FileHash -LiteralPath $setupPath).Hash.ToLowerInvariant()
-if (!$scriptText.Contains($actual)) { throw 'Unexpected setup hash' }
+if ($scriptText -cnotmatch '/releases/tags/(v(?:0|[1-9]\d{0,8})(?:\.(?:0|[1-9]\d{0,8})){2})''') {
+    throw 'Missing pinned stable tag'
+}
+$tag = $Matches[1]
+$raw = "https://raw.githubusercontent.com/$repo/$tag/install.ps1"
+if (!$command.Contains($raw)) { throw 'Missing pinned command' }
+if ($CandidateVersion) {
+    if ($CandidateVersion -cnotmatch '^(?:0|[1-9]\d{0,8})(?:\.(?:0|[1-9]\d{0,8})){2}$') { throw 'Invalid candidate version' }
+    $newTag = "v$CandidateVersion"
+    # Exercise the published code with in-memory candidate pins.
+    $scriptText = $scriptText.Replace("/tags/$tag'", "/tags/$newTag'").Replace("/download/$tag/", "/download/$newTag/")
+    $scriptText = $scriptText -creplace '(?m)^\$size = \d+', ('$size = ' + (Get-Item -LiteralPath $setupPath).Length)
+    $scriptText = $scriptText -creplace '(?m)^\$sha = ''[a-f0-9]{64}''', ('$sha = ''' + $actual + '''')
+    $digest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($scriptText)))
+    $command = $command.Replace($raw, "https://raw.githubusercontent.com/$repo/$newTag/install.ps1")
+    $command = $command -creplace "(?<=-ne ')[A-F0-9]{64}(?=')", $digest
+    $tag = $newTag
+    $raw = "https://raw.githubusercontent.com/$repo/$tag/install.ps1"
+} elseif (!$scriptText.Contains($actual)) { throw 'Unexpected setup hash' }
+$invoke = [scriptblock]::Create($command)
 $work = [IO.Directory]::CreateTempSubdirectory('liup-bootstrap-').FullName
 $env:TEMP = $env:TMP = $env:HOME = $env:USERPROFILE = $env:APPDATA = $work
 $env:LIUP_STATE_DIR = "$work\state"
@@ -61,9 +80,9 @@ function New-Object($TypeName,$ArgumentList) {
     $ArgumentList.Dispose()
     [Net.Http.HttpClient]::new([ReleaseTransport]::new())
 }
-[ReleaseTransport]::api = "https://api.github.com/repos/$repo/releases/tags/v0.2.1"
+[ReleaseTransport]::api = "https://api.github.com/repos/$repo/releases/tags/$tag"
 [ReleaseTransport]::setup = [IO.File]::ReadAllBytes($setupPath)
-$prefix = "https://github.com/$repo/releases/download/v0.2.1/"
+$prefix = "https://github.com/$repo/releases/download/$tag/"
 $exe = 'liup-windows-x64-setup.exe'
 [ReleaseTransport]::asset = $prefix + $exe
 $cases = @{
@@ -79,14 +98,14 @@ foreach ($mode in @($cases.Keys) + 'success') {
     $env:LOCALAPPDATA = $sandbox
     $entry = "$sandbox\Programs\LiUp\liup.exe"
     $cache = "$sandbox\LiUp-Installers"
-    $release = @{tag_name='v0.2.1';draft=$false;prerelease=$false;assets=@(
+    $release = @{tag_name=$tag;draft=$false;prerelease=$false;assets=@(
         @{name=$exe;state='uploaded';browser_download_url=$prefix+$exe;size=[ReleaseTransport]::setup.Length;digest="sha256:$actual"}
         @{name='liup-windows-x64.json';state='uploaded';browser_download_url=$prefix+'liup-windows-x64.json'}
     )}
     switch ($mode) {
         draft { $release.draft=$true }
         prerelease { $release.prerelease=$true }
-        tag { $release.tag_name='v0.2.2' }
+        tag { $release.tag_name="$tag-preview" }
         duplicate { $release.assets += $release.assets[0] }
         wrong { $release.assets[0].browser_download_url='https://example.org/another.exe' }
         digest { $release.assets[0].digest='sha256:wrong' }
@@ -110,7 +129,7 @@ foreach ($mode in @($cases.Keys) + 'success') {
     if ($mode -eq 'success') {
         & $invoke
         & $invoke
-        if ((& $entry --version) -cne 'liup 0.2.1' -or [ReleaseTransport]::downloads -ne 1) { throw 'Repeat failed' }
+        if ((& $entry --version) -cne ('liup ' + $tag.Substring(1)) -or [ReleaseTransport]::downloads -ne 1) { throw 'Repeat failed' }
         & "$cache\v0.2.1\$exe" --uninstall --silent
         if ($LASTEXITCODE -or (Test-Path $entry)) { throw 'Removal failed' }
     } else {

@@ -3,6 +3,7 @@ docs/build.md
 docs/core-plan.md
 docs/github-releases.md
 docs/native-tools.md
+docs/release-actions.md
 docs/node-provider.md
 docs/screenshots/desktop.png
 docs/screenshots/web.png

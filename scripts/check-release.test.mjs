@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { crc32 } from 'node:zlib';
 import { inspect, archive } from './check-release.mjs';
 
 test('reject fictional machine paths, private hosts, symbols and unaligned wide strings', () => {
@@ -25,6 +26,7 @@ test('ZIP rejects unexpected trailing metadata and embedded machine strings', ()
   const zip = Buffer.alloc(30+1+16+46+1+22);
   zip.writeUInt32LE(0x04034b50);
   zip.writeUInt32LE(16,18);
+  zip.writeUInt32LE(16,22);
   zip.writeUInt16LE(1,26);
   zip.write('a',30);
   zip.writeUInt32LE(0x02014b50,47);
@@ -37,8 +39,16 @@ test('ZIP rejects unexpected trailing metadata and embedded machine strings', ()
   zip.writeUInt16LE(1,104);
   zip.writeUInt32LE(47,106);
   zip.writeUInt32LE(47,110);
+  const crc = () => {
+    const value = crc32(zip.subarray(31,47));
+    zip.writeUInt32LE(value,14);
+    zip.writeUInt32LE(value,63);
+  };
+  crc();
   assert.equal(archive(zip),1);
   assert.throws(() => archive(Buffer.concat([zip,Buffer.of(1)])));
   zip.write('demo.'+'pdb',31);
+  assert.throws(() => archive(zip),/CRC mismatch/);
+  crc();
   assert.throws(() => archive(zip),/debug data/);
 });

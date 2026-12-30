@@ -110,7 +110,7 @@ try {
     }
     $assetsToStage = @(
         'README.md', 'assets/LiUp.ico', 'LICENSE', 'RELEASE.md', 'THIRD-PARTY.md',
-        'docs/build.md', 'docs/windows.md', 'docs/core-plan.md', 'docs/screenshots/desktop.png', 'docs/screenshots/web.png',
+        'docs/build.md', 'docs/windows.md', 'docs/core-plan.md', 'docs/release-actions.md', 'docs/screenshots/desktop.png', 'docs/screenshots/web.png',
         'sdk/node/provider.d.ts', 'docs/node-provider.md', 'docs/native-tools.md', 'docs/github-releases.md',
         'plugins/native/rules/codex.json', 'plugins/native/rules/claude.json', 'plugins/native/rules/antigravity.json'
     )

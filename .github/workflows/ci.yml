@@ -1,0 +1,41 @@
+name: Windows CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-2025
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.16.0'
+          package-manager-cache: false
+      - name: Check workflow syntax
+        run: ./scripts/check-workflows.ps1
+      - name: Run isolated Node tests
+        run: pwsh -NoProfile -File scripts/test-node.ps1
+      - name: Set up the Windows Rust toolchain
+        run: ./scripts/setup-actions-rust.ps1
+      - name: Compile Windows binaries and run Rust tests
+        run: ./scripts/package-windows.ps1 -WorkDirectory (Join-Path $env:RUNNER_TEMP 'liup-ci') -Test
+      - name: Test installer and pinned bootstrap logic
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $setup = Join-Path $env:RUNNER_TEMP 'liup-ci/build/release/liup-windows-x64-setup.exe'
+          $version = node scripts/release-files.mjs version
+          pwsh -NoProfile -File scripts/test-install.ps1 -Setup $setup
+          pwsh -NoProfile -File scripts/test-bootstrap.ps1 -Setup $setup -CandidateVersion $version
