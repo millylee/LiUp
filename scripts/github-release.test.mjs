@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
 import { createDraft, sourceEvent, writerSource } from './github-release.mjs';
-import { assetNames, bootstrapPins, packageVersion, repository } from './release-files.mjs';
+import { assetNames, packageVersion, repository, setupName, verifyCandidatePin } from './release-files.mjs';
 
 const commit = 'a'.repeat(40);
 const annotated = 'b'.repeat(40);
@@ -132,18 +132,21 @@ test('refuses rehearsal, tampering, a moved ref, existing releases and concurren
   }
 });
 
-test('tag packaging requires matching fixed installer and script digests', () => {
-  const script = [
-    "$api = 'https://api.github.com/repos/" + repository + '/releases/tags/' + tag + "'",
-    "$assets = 'https://github.com/" + repository + '/releases/download/' + tag + "/'",
-    '$size = ' + bytes.length, "$sha = '" + digest + "'",
-  ].join('\n');
-  const scriptDigest = createHash('sha256').update(script).digest('hex').toUpperCase();
-  const doc = "& { $s = irm 'https://raw.githubusercontent.com/" + repository + '/' + tag + "/install.ps1' " +
-    "-ne '" + scriptDigest + "'\n" + bytes.length + ' ' + digest;
-  const files = new Map([['install.ps1', Buffer.from(script)], ['INSTALL.md', Buffer.from(doc)]]);
-  assert.doesNotThrow(() => bootstrapPins(files, origin.version, bytes.length, digest));
-  assert.throws(() => bootstrapPins(files, origin.version, bytes.length + 1, digest), /script pins/);
-  files.set('INSTALL.md', Buffer.from(doc.replace(scriptDigest, digest.toUpperCase())));
-  assert.throws(() => bootstrapPins(files, origin.version, bytes.length, digest), /documentation pins/);
+test('stable tags require a separately reviewed candidate pin while the published bootstrap stays on the old release', () => {
+  const payload = { schema: 1, repository, platform: 'windows-x64', version: origin.version,
+    asset: setupName, size: bytes.length, sha256: digest };
+  const files = new Map([['install.ps1', Buffer.from('published v0.2.1')],
+    ['INSTALL.md', Buffer.from('published v0.2.1')]]);
+  assert.doesNotThrow(() => verifyCandidatePin(files, payload, 'rehearsal'));
+  assert.throws(() => verifyCandidatePin(files, payload, 'tag'), /Stable tag requires/);
+  const pin = { version: origin.version, size: bytes.length, sha256: digest };
+  files.set('windows/release-pin.json', Buffer.from(JSON.stringify(pin)));
+  assert.doesNotThrow(() => verifyCandidatePin(files, payload, 'tag'));
+  assert.doesNotThrow(() => verifyCandidatePin(files, payload, 'rehearsal'));
+  for (const patch of [{ version: '1.2.4' }, { size: bytes.length + 1 }, { sha256: 'f'.repeat(64) }]) {
+    assert.throws(() => verifyCandidatePin(files, { ...payload, ...patch }, 'tag'), /reviewed candidate pin/);
+    assert.throws(() => verifyCandidatePin(files, { ...payload, ...patch }, 'rehearsal'), /reviewed candidate pin/);
+  }
+  files.set('windows/release-pin.json', Buffer.from(JSON.stringify({ ...pin, expires: 1 })));
+  assert.throws(() => verifyCandidatePin(files, payload, 'tag'), /reviewed candidate pin/);
 });

@@ -14,6 +14,7 @@ const checksumName = 'SHA256SUMS.txt';
 const signedName = 'liup-windows-x64.json';
 export const inputName = 'draft-input.json';
 const payloadName = 'update-payload.json';
+const candidatePinName = 'windows/release-pin.json';
 const sourceName = version => 'liup-' + version + '-source.zip';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const rootFiles = new Set(['.gitattributes', '.gitignore', 'Cargo.lock', 'Cargo.toml',
@@ -58,23 +59,21 @@ function manifest(files) {
     .map(path => path + ',' + sha(files.get(path)) + '\n').join('');
 }
 
-export function bootstrapPins(files, version, size, digest) {
-  const script = utf8(files.get('install.ps1'));
-  const doc = utf8(files.get('INSTALL.md'));
-  const raw = 'https://raw.githubusercontent.com/' + repository + '/v' + version + '/install.ps1';
-  assert(script.includes("$api = 'https://api.github.com/repos/" + repository + '/releases/tags/v' + version + "'") &&
-    script.includes("$assets = 'https://github.com/" + repository + '/releases/download/v' + version + "/'") &&
-    new RegExp('^\\$size = ' + size + '\\r?$', 'm').test(script) &&
-    new RegExp("^\\$sha = '" + digest + "'\\r?$", 'm').test(script), 'Installer script pins differ');
-  assert(doc.split(/\r?\n/).some(line => line.startsWith("& { $s = irm '" + raw + "' ") &&
-    line.includes("-ne '" + sha(Buffer.from(script)).toUpperCase() + "'")) &&
-    doc.includes(String(size)) && doc.includes(digest), 'Install documentation pins differ');
+function installerPin({ version, size, sha256 }) {
+  return { version, size, sha256 };
+}
+
+export function verifyCandidatePin(source, payload, mode) {
+  const pin = source.get(candidatePinName);
+  assert(pin || mode !== 'tag', 'Stable tag requires windows/release-pin.json from a verified rehearsal');
+  if (pin) assert.deepEqual(JSON.parse(utf8(pin)), installerPin(payload), 'Installer differs from the reviewed candidate pin');
 }
 
 function packageDetails(dir, version) {
   const setup = file(dir, setupName);
   const portable = file(dir, portableName);
-  const source = entries(file(dir, sourceName(version)), name => rootFiles.has(name) || sourcePath.test(name));
+  const source = entries(file(dir, sourceName(version)),
+    name => rootFiles.has(name) || name === candidatePinName || sourcePath.test(name));
   for (const name of [...rootFiles, 'windows/files.txt', 'windows/repository.txt', 'scripts/licenses/index.json']) {
     assert(source.has(name), 'Missing source file ' + name);
   }
@@ -82,6 +81,9 @@ function packageDetails(dir, version) {
   assert.equal(utf8(source.get('windows/repository.txt')), repository);
   // Take the portable inventory from the candidate source, including changes since the validator was shipped.
   const listed = utf8(source.get('windows/files.txt')).trim().split(/\r?\n/);
+  for (const name of ['install.ps1', 'INSTALL.md', candidatePinName]) {
+    assert(!listed.some(entry => entry.toLowerCase() === name.toLowerCase()), 'Release pins must stay outside the portable bundle');
+  }
   const bundle = entries(portable, name => listed.includes(name));
   assert.deepEqual([...bundle.keys()].sort(compare), listed.sort(compare));
   for (const name of ['LICENSE', 'THIRD-PARTY.md', 'THIRD-PARTY.txt', 'liup.exe',
@@ -124,7 +126,7 @@ export function assemble(dir, provenance) {
   const { version } = provenance;
   const assets = assetNames(version);
   const { source, bundle, payload } = packageDetails(dir, version);
-  if (provenance.mode === 'tag') bootstrapPins(source, version, payload.size, payload.sha256);
+  verifyCandidatePin(source, payload, provenance.mode);
   writeFileSync(join(dir, 'manifest.csv'), manifest(source), { flag: 'wx' });
   writeFileSync(join(dir, 'windows-manifest.csv'), manifest(bundle), { flag: 'wx' });
   writeFileSync(join(dir, checksumName), sums(dir, assets.filter(n => n !== checksumName)), { flag: 'wx' });
@@ -151,7 +153,7 @@ export function verifyArtifacts(dir, expected = {}, phase = 'unsigned') {
   if (phase !== 'unsigned') artifacts.push(signedName);
   assert.deepEqual(readdirSync(dir).sort(compare), artifacts.sort(compare), 'Artifact allowlist differs');
   const { source, bundle, payload } = packageDetails(dir, version);
-  if (input.mode === 'tag') bootstrapPins(source, version, payload.size, payload.sha256);
+  verifyCandidatePin(source, payload, input.mode);
   assert.equal(utf8(file(dir, 'manifest.csv')), manifest(source));
   assert.equal(utf8(file(dir, 'windows-manifest.csv')), manifest(bundle));
   assert.deepEqual(JSON.parse(utf8(file(dir, payloadName))), payload);
@@ -195,11 +197,14 @@ if (import.meta.main) {
     console.log(json(assemble(dir, JSON.parse(readFileSync(provenance, 'utf8')))));
   } else if (command === 'verify') {
     console.log(json(verifyArtifacts(dir)));
+  } else if (command === 'candidate-pin') {
+    verifyArtifacts(dir, { mode: 'rehearsal' });
+    process.stdout.write(json(installerPin(JSON.parse(utf8(file(dir, payloadName))))));
   } else if (command === 'verify-final') {
     console.log(json(verifyArtifacts(dir, { mode: 'tag' }, 'final')));
   } else if (command === 'seal') {
     seal(dir);
   } else {
-    throw Error('Use version, assemble, verify or seal');
+    throw Error('Use version, assemble, verify, candidate-pin, verify-final or seal');
   }
 }

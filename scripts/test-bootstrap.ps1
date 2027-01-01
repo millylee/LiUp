@@ -15,8 +15,10 @@ if ($scriptText -cnotmatch '/releases/tags/(v(?:0|[1-9]\d{0,8})(?:\.(?:0|[1-9]\d
     throw 'Missing pinned stable tag'
 }
 $tag = $Matches[1]
-$raw = "https://raw.githubusercontent.com/$repo/$tag/install.ps1"
-if (!$command.Contains($raw)) { throw 'Missing pinned command' }
+$prefix = "https://raw.githubusercontent.com/$repo/"
+$pinnedCommand = '^& \{ \$s = irm ''(' + [regex]::Escape($prefix) + '(?:' + [regex]::Escape($tag) + '|[a-f0-9]{40})/install\.ps1)'' '
+if ($command -isnot [string] -or $command -cnotmatch $pinnedCommand) { throw 'Missing immutable pinned command' }
+$raw = $Matches[1]
 if ($CandidateVersion) {
     if ($CandidateVersion -cnotmatch '^(?:0|[1-9]\d{0,8})(?:\.(?:0|[1-9]\d{0,8})){2}$') { throw 'Invalid candidate version' }
     $newTag = "v$CandidateVersion"
@@ -25,10 +27,8 @@ if ($CandidateVersion) {
     $scriptText = $scriptText -creplace '(?m)^\$size = \d+', ('$size = ' + (Get-Item -LiteralPath $setupPath).Length)
     $scriptText = $scriptText -creplace '(?m)^\$sha = ''[a-f0-9]{64}''', ('$sha = ''' + $actual + '''')
     $digest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($scriptText)))
-    $command = $command.Replace($raw, "https://raw.githubusercontent.com/$repo/$newTag/install.ps1")
     $command = $command -creplace "(?<=-ne ')[A-F0-9]{64}(?=')", $digest
     $tag = $newTag
-    $raw = "https://raw.githubusercontent.com/$repo/$tag/install.ps1"
 } elseif (!$scriptText.Contains($actual)) { throw 'Unexpected setup hash' }
 $invoke = [scriptblock]::Create($command)
 $work = [IO.Directory]::CreateTempSubdirectory('liup-bootstrap-').FullName
@@ -130,7 +130,7 @@ foreach ($mode in @($cases.Keys) + 'success') {
         & $invoke
         & $invoke
         if ((& $entry --version) -cne ('liup ' + $tag.Substring(1)) -or [ReleaseTransport]::downloads -ne 1) { throw 'Repeat failed' }
-        & "$cache\v0.2.1\$exe" --uninstall --silent
+        & "$cache\$tag\$exe" --uninstall --silent
         if ($LASTEXITCODE -or (Test-Path $entry)) { throw 'Removal failed' }
     } else {
         $failure = $null

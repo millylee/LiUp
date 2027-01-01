@@ -19,7 +19,7 @@ Get-FileHash -LiteralPath "$work/build/release/liup-windows.zip" -Algorithm SHA2
 - -Test 在同一配置下运行 cargo fmt --check、cargo test --locked --release --features desktop --bin desktop、cargo test --locked。打包时另外校验补充许可，纳入官方插件、图标、文档、原 LICENSE 和第三方材料。分发限制见[第三方说明](../THIRD-PARTY.md)。
 - 打包需要随 Rust 工具链安装的 rust-docs，其中的标准库声明及许可会附在 THIRD-PARTY.txt 末尾。归档统一使用 2000-01-01 的条目时间。使用相同工具链从两个干净目录构建，逐文件及整包核对 SHA256。其他工具链可能产生不同字节。
 
-首次安装信任链的两个文件仅随源码提供。先完成全部入包文件的构建和验收，再把最终安装器长度和 SHA256 固定在 install.ps1，最后在 INSTALL.md 的命令中固定脚本 UTF-8 字节的 SHA256。两者都不嵌入安装器。发布前从远端干净检出重新打包并核对两个固定值。任何差异都须停止发布并复核。脚本本身和安装器必须与用户取得命令时信任的版本完全一致。
+首次安装信任链的两个文件仅随源码提供。候选安装器的长度和 SHA256 先写入源码中的独立发布固定值，标签重新打包后须与之匹配。正式发行并复核下载后，才将该发行的长度和 SHA256 写入 install.ps1，并在 INSTALL.md 的命令中固定脚本的不可变地址及 UTF-8 字节 SHA256。这三个文件都不嵌入安装器。
 
 [GitHub Actions 发布流程](release-actions.md)说明如何演练打包、更新固定摘要和离线签署清单。
 

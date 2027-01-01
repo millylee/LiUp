@@ -19,8 +19,9 @@ if (createHash('sha256').update(repo).digest('hex') !== '2bf80f732127086cecb05fb
   throw Error('Unexpected public repository');
 const repoPattern = repo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const stableTag = 'v(?:0|[1-9]\\d{0,8})(?:\\.(?:0|[1-9]\\d{0,8})){2}';
+const pinnedRef = '(?:' + stableTag + '|[a-f0-9]{40})';
 const publicURLs = new RegExp(
-  'https://(?:raw\\.githubusercontent\\.com/' + repoPattern + '/' + stableTag + '/install\\.ps1(?=[\'"\\s)]|$)' +
+  'https://(?:raw\\.githubusercontent\\.com/' + repoPattern + '/' + pinnedRef + '/install\\.ps1(?=[\'"\\s)]|$)' +
   '|api\\.github\\.com/repos/' + repoPattern + '/releases/tags/' + stableTag + '(?=[\'"\\s)]|$)' +
   '|github\\.com/' + repoPattern + '/releases/download/' + stableTag + '/)', 'g');
 
